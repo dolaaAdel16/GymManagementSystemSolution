@@ -93,12 +93,12 @@ namespace GymManagementBLL.Services.Classes
             return MemberViewModels;
         }
 
-        public HealthRecordViewModel? GetHealthRecordDetails(int MemberId)
+        public MemberHealthRecordViewModel? GetHealthRecordDetails(int MemberId)
         {
             var MemberHealthRecord = _unitOfWork.GetRpository<HealthRecord>().GetById(MemberId);
             if (MemberHealthRecord is null) return null;
 
-            return new HealthRecordViewModel()
+            return new MemberHealthRecordViewModel()
             {
                 BloodType = MemberHealthRecord.BloodType,
                 Height = MemberHealthRecord.Height,

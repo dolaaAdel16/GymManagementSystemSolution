@@ -5,7 +5,7 @@ using System.Text;
 
 namespace GymManagementBLL.ViewModels.MemberViewModels
 {
-    internal class HealthRecordViewModel
+    internal class MemberHealthRecordViewModel
     {
         [Required(ErrorMessage = "Height is required")]
         [Range(0.1 , 300 , ErrorMessage = "Height must be greater than 0 and less than 300 ")]

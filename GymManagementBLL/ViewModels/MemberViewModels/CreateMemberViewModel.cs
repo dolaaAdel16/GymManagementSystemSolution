@@ -27,9 +27,9 @@ namespace GymManagementBLL.ViewModels.MemberViewModels
         [DataType(DataType.PhoneNumber)]
         public string Phone { get; set; } = null!;
 
-        [Required(ErrorMessage = "Name is required.")]
+        [Required(ErrorMessage = "Date of Birth is required.")]
         [DataType(DataType.Date)]
-        public DateOnly DateOfBirth { get; set; }
+        public DateOnly? DateOfBirth { get; set; }
 
         [Required(ErrorMessage = "Gender is required.")]
         public Gender Gender { get; set; }
@@ -42,13 +42,13 @@ namespace GymManagementBLL.ViewModels.MemberViewModels
         [StringLength(30, MinimumLength = 2, ErrorMessage = "Street must be between 2 and 30 letters")]
         public string Street { get; set; } = null!;
 
-        [Required(ErrorMessage = "Street is required.")]
+        [Required(ErrorMessage = "City is required.")]
         [StringLength(30, MinimumLength = 2, ErrorMessage = "City must be between 2 and 30 letters")]
-        [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Ciry can contain only letters and spaces")]
+        [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "City can contain only letters and spaces")]
         public string City { get; set; } = null!;
 
-        [Required(ErrorMessage = "Health Recordis required.")]
-        public HealthRecordViewModel HealthRecordViewModel { get; set; } = null!;
+        [Required(ErrorMessage = "Health Record is required.")]
+        public MemberHealthRecordViewModel HealthRecordViewModel { get; set; } = null!;
 
 
 

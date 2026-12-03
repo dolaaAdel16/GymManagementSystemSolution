@@ -13,7 +13,7 @@ namespace GymManagementBLL.Services.Interfaces
 
         MemberViewModel? GetMmemberDetails(int MmemberId);
 
-        HealthRecordViewModel? GetHealthRecordDetails(int MemberId);
+        MemberHealthRecordViewModel? GetHealthRecordDetails(int MemberId);
 
         MemberToUpdateViewModel? GetMemberToUpdate(int MemberId);
 
