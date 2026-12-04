@@ -114,7 +114,7 @@ namespace GymManagementBLL.Services.Classes
             var sessionRepo = _unitOfWork.GetRpository<Session>();
             var trainer = _unitOfWork.GetRpository<Trainer>().GetById(trainerId);
             if (trainer is null) return false;
-            var HasActiveSessions = _unitOfWork.GetRpository<Session>().GetAll(x => x.Id == trainerId && x.EndTime > DateTime.Now).Any();
+            var HasActiveSessions = _unitOfWork.GetRpository<Session>().GetAll(x => x.TrainerId == trainerId && x.EndTime > DateTime.Now).Any();
             if (HasActiveSessions) return false; 
 
             var Sessions = sessionRepo.GetAll(x => x.TrainerId == trainerId);
