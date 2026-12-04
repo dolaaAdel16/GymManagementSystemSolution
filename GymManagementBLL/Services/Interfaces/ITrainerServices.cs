@@ -1,4 +1,5 @@
 ﻿using GymManagementBLL.ViewModels.MemberViewModels;
+using GymManagementBLL.ViewModels.TrainerViewModel;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -7,18 +8,16 @@ namespace GymManagementBLL.Services.Interfaces
 {
     internal interface ITrainerServices
     {
-        IEnumerable<MemberViewModel> GetAllTrainers();
+        IEnumerable<TrainerViewModel> GetAllTrainers();
 
-        bool CreateMember(CreateMemberViewModel createdMember);
+        bool CreateTrainer(CreateTrainerViewModel createdTrainer);
 
-        MemberViewModel? GetTrainerDetails(int trainerId);
+        TrainerViewModel? GetTrainerDetails(int trainerId);
 
-        MemberHealthRecordViewModel? GetHealthRecordDetails(int trainerId);
+        TrainerToUpdateViewModel? GetTrainerToUpdate(int trainerId);
 
-        MemberToUpdateViewModel? GetMemberToUpdate(int trainerId);
+        bool UpdateTrainerDetails(int id, TrainerToUpdateViewModel updatedTrainer);
 
-        //bool UpdateMemberDetails(int Id, MemberToUpdateViewModel UpdatedMember);
-
-        bool RemoveMember(int trainerId);
+        bool RemoveTrainer(int trainerId);
     }
 }

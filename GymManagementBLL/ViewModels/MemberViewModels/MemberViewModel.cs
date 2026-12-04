@@ -13,7 +13,7 @@ namespace GymManagementBLL.ViewModels.MemberViewModels
         public string Phone { get; set; } = null!;  
         public string Gender { get; set; } = null!; 
         public string? PlanName { get; set; }
-        public string? DateOfbirth { get; set; }
+        public string DateOfbirth { get; set; } = null!;
         public string? MmebershipStartDate { get; set; }
         public string? MmebershipEndDate { get; set; }
         public string? Address { get; set; } 
