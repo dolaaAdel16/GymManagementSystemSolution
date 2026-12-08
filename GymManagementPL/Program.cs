@@ -1,7 +1,9 @@
 using GymManagementDAL.Data.Context;
+using GymManagementDAL.Data.DataSeeding;
 using GymManagementDAL.Repositories.Classes;
 using GymManagementDAL.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection.Metadata.Ecma335;
 
 namespace GymManagementPL
 {
@@ -26,6 +28,17 @@ namespace GymManagementPL
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             var app = builder.Build();
+
+            // Seed the database with initial data
+
+            using var Scope = app.Services.CreateScope();
+            var dbContext = Scope.ServiceProvider.GetRequiredService<GymDbContext>();
+            var PendingMigrations = dbContext.Database.GetPendingMigrations();
+            if (PendingMigrations?.Any() ?? false)
+            {
+                dbContext.Database.Migrate();
+            }
+            GymDbContextDataSeeding.SeedData(dbContext);
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
