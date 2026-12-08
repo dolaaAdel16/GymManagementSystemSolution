@@ -36,5 +36,21 @@ namespace GymManagementBLL.Services.Classes
 
             });
         }
+
+        public SessionViewModel? GetSessionDetails(int sessionId)
+        {
+            var sessions = _unitOfWork.SessionRepository.GetSessionsWithTrainerAndCategory(sessionId);
+            if(sessions is null ) return null;
+            return new SessionViewModel
+            {
+                Description = sessions.Description,
+                Capacity = sessions.Capacity,
+                StartDate = sessions.StartDate,
+                EndDate = sessions.EndDate,
+                TrainerName = sessions.Trainer.Name,
+                Category = sessions.Category.CategoryName,
+                AvailableSlots = sessions.Capacity - _unitOfWork.SessionRepository.GetCountOfBookedSlots(sessions.Id)   
+            };
+        }
     }
 }

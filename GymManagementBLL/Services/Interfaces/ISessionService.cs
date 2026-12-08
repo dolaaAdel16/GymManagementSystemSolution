@@ -8,5 +8,7 @@ namespace GymManagementBLL.Services.Interfaces
     public interface ISessionService
     {
         IEnumerable<SessionViewModel> GetAllSessions();
+
+        public SessionViewModel? GetSessionDetails(int sessionId);
     }
 }

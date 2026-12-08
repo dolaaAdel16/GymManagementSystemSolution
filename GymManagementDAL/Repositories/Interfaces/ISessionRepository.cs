@@ -10,5 +10,7 @@ namespace GymManagementDAL.Repositories.Interfaces
         IEnumerable<Session> GetAllSessionsWithTrainerAndCategory();
 
         public int GetCountOfBookedSlots(int sessionId);
+
+        public Session? GetSessionsWithTrainerAndCategory(int sessionId);
     }
 }
