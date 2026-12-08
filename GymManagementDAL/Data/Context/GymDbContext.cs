@@ -1,5 +1,6 @@
 ﻿using GymManagementDAL.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Internal;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -23,6 +24,7 @@ namespace GymManagementDAL.Data.Context
         }
 
         public DbSet<Member> Members { get; set; }
+        public DbSet<MemberSession> MembersSessions { get; set; }   
         public DbSet<Trainer> Trainers { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Session> Sessions { get; set; }

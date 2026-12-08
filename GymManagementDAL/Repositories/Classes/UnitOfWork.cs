@@ -3,6 +3,7 @@ using GymManagementDAL.Entities;
 using GymManagementDAL.Repositories.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 
 namespace GymManagementDAL.Repositories.Classes
@@ -12,10 +13,14 @@ namespace GymManagementDAL.Repositories.Classes
         private readonly Dictionary<Type, object> _repositories = new();
         private readonly GymDbContext _dbcontext;
 
-        public UnitOfWork(GymDbContext dbcontext)
+        public UnitOfWork(GymDbContext dbcontext, ISessionRepository sessionRepository)
         {
             _dbcontext = dbcontext;
+            SessionRepository = sessionRepository;
         }
+
+        public ISessionRepository SessionRepository { get; }
+
         public IGenericRepository<TEntity> GetRpository<TEntity>() where TEntity : BaseEntity, new()
         {
             var EntityType = typeof(TEntity);

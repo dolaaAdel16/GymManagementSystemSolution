@@ -11,7 +11,8 @@ namespace GymManagementDAL.Entities
       public HealthRecord HealthRecord { get; set; } = null!;   
 
       public ICollection<Membership> Memberships { get; set; } = null!; 
-      public ICollection<Booking> Bookings { get; set; } = null!;       
+      public ICollection<Booking> Bookings { get; set; } = null!;
+      public ICollection<MemberSessions> MemberSessions { get; set; } = new List<MemberSessions>();
 
     }
 }
