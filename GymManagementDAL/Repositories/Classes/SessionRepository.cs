@@ -26,7 +26,7 @@ namespace GymManagementDAL.Repositories.Classes
 
         public int GetCountOfBookedSlots(int sessionId)
         {
-            return _context.MembersSessions.Count(X => X.SessionId == sessionId);
+            return _context.Bookings.Count(X => X.SessionId == sessionId);
         }
 
         

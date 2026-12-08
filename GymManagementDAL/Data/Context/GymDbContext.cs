@@ -24,7 +24,7 @@ namespace GymManagementDAL.Data.Context
         }
 
         public DbSet<Member> Members { get; set; }
-        public DbSet<MemberSession> MembersSessions { get; set; }   
+        public DbSet<MemberSessions> MembersSessions { get; set; }   
         public DbSet<Trainer> Trainers { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Session> Sessions { get; set; }
