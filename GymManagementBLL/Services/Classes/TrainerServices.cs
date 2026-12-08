@@ -62,6 +62,7 @@ namespace GymManagementBLL.Services.Classes
                 Phone = X.Phone,
                 Email = X.Email,
                 Gender = X.Gender,
+                Specialities = X.Specialities
 
             });
             return trainerViewModels;
@@ -110,31 +111,12 @@ namespace GymManagementBLL.Services.Classes
 
         public bool RemoveTrainer(int trainerId)
         {
-            var trainerRepo = _unitOfWork.GetRpository<Trainer>();
-            var sessionRepo = _unitOfWork.GetRpository<Session>();
-            var trainer = _unitOfWork.GetRpository<Trainer>().GetById(trainerId);
-            if (trainer is null) return false;
-            var HasActiveSessions = _unitOfWork.GetRpository<Session>().GetAll(x => x.TrainerId == trainerId && x.EndTime > DateTime.Now).Any();
-            if (HasActiveSessions) return false; 
-
-            var Sessions = sessionRepo.GetAll(x => x.TrainerId == trainerId);
-            try 
-            {
-                if(Sessions.Any())
-                {
-                    foreach (var session in Sessions)
-                    {
-                        sessionRepo.Delete(session);
-                    }
-                }
-                trainerRepo.Delete(trainer);
-                return _unitOfWork.SaveChanges() > 0;
-            }
-            catch 
-            {
-                return false;
-            }
-
+            var trainerRepo = _unitOfWork.GetRpository<Trainer>();;
+            var trainerToRemove = trainerRepo.GetById(trainerId);
+            if (trainerRepo is null || HasActiveSessions(trainerId)) return false;
+            trainerRepo.Delete(trainerToRemove);
+            return _unitOfWork.SaveChanges() > 0;
+            
         }
 
         public bool UpdateTrainerDetails(int id, TrainerToUpdateViewModel updatedTrainer)
@@ -172,6 +154,13 @@ namespace GymManagementBLL.Services.Classes
         private bool IsEmailExists(string email)
         {
             return _unitOfWork.GetRpository<Trainer>().GetAll(x => x.Email == email).Any();
+        }
+
+        private bool HasActiveSessions(int trainerId)
+        {
+            var activeSessions = _unitOfWork.GetRpository<Session>().GetAll(x => 
+            x.TrainerId == trainerId && x.StartTime > DateTime.Now).Any();
+            return activeSessions;
         }
     }
 }
