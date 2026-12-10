@@ -1,3 +1,4 @@
+using GymManagementBLL;
 using GymManagementDAL.Data.Context;
 using GymManagementDAL.Data.DataSeeding;
 using GymManagementDAL.Repositories.Classes;
@@ -27,6 +28,7 @@ namespace GymManagementPL
 
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+            builder.Services.AddAutoMapper(x => x.AddProfile(new MappingProfiles()));
 
             var app = builder.Build();
 

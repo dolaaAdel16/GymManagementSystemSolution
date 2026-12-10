@@ -8,14 +8,14 @@ using System.Text;
 
 namespace GymManagementBLL
 {
-    internal class MappingProfiles : Profile
+    public class MappingProfiles : Profile
     {
         public MappingProfiles()
         {
             CreateMap<Session, SessionViewModel>()
-                .ForMember(dest => dest.Category, Options => Options.MapFrom(src => src.Category.CategoryName));
-            CreateMap<Session, SessionViewModel>()
-                .ForMember(dest => dest.TrainerName, Options => Options.MapFrom(src => src.Trainer.Name));
+                .ForMember(dest => dest.Category, Options => Options.MapFrom(src => src.Category.CategoryName))
+                .ForMember(dest => dest.TrainerName, Options => Options.MapFrom(src => src.Trainer.Name))
+                .ForMember(dest => dest.AvailableSlots, Options => Options.Ignore());
         }
     }
 }

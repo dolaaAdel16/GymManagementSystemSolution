@@ -1,4 +1,5 @@
-﻿using GymManagementBLL.Services.Interfaces;
+﻿using AutoMapper;
+using GymManagementBLL.Services.Interfaces;
 using GymManagementBLL.ViewModels.SessionViewModels;
 using GymManagementDAL.Entities;
 using GymManagementDAL.Repositories.Classes;
@@ -12,10 +13,12 @@ namespace GymManagementBLL.Services.Classes
     public class SessionService : ISessionService
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public SessionService(IUnitOfWork unitOfWork)
+        public SessionService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
         public IEnumerable<SessionViewModel> GetAllSessions()
@@ -23,34 +26,21 @@ namespace GymManagementBLL.Services.Classes
             var Sessions = _unitOfWork.SessionRepository.GetAllSessionsWithTrainerAndCategory();
             if (Sessions is null || !Sessions.Any()) return [];
 
-            return Sessions.Select(s => new SessionViewModel()
+            var MappedSessions = _mapper.Map<IEnumerable<Session>, IEnumerable<SessionViewModel>>(Sessions);
+            foreach (var session in MappedSessions)
             {
-                Id = s.Id,
-                Description = s.Description,
-                Capacity = s.Capacity,
-                StartDate = s.StartDate,
-                EndDate = s.EndDate ,
-                TrainerName = s.Trainer.Name,
-                Category = s.Category.CategoryName,
-                AvailableSlots = s.Capacity - _unitOfWork.SessionRepository.GetCountOfBookedSlots(s.Id)
-
-            });
+                session.AvailableSlots = session.Capacity - _unitOfWork.SessionRepository.GetCountOfBookedSlots(session.Id);
+            }
+            return MappedSessions;
         }
 
         public SessionViewModel? GetSessionDetails(int sessionId)
         {
             var sessions = _unitOfWork.SessionRepository.GetSessionsWithTrainerAndCategory(sessionId);
             if(sessions is null ) return null;
-            return new SessionViewModel
-            {
-                Description = sessions.Description,
-                Capacity = sessions.Capacity,
-                StartDate = sessions.StartDate,
-                EndDate = sessions.EndDate,
-                TrainerName = sessions.Trainer.Name,
-                Category = sessions.Category.CategoryName,
-                AvailableSlots = sessions.Capacity - _unitOfWork.SessionRepository.GetCountOfBookedSlots(sessions.Id)   
-            };
+            var MappedSession = _mapper.Map<Session, SessionViewModel>(sessions);
+            MappedSession.AvailableSlots = MappedSession.Capacity - _unitOfWork.SessionRepository.GetCountOfBookedSlots(sessionId);
+            return MappedSession;
         }
     }
 }
