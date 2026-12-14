@@ -17,6 +17,6 @@ namespace GymManagementDAL.Entities
         
         public ICollection<Booking> SessionBookings { get; set; } = null!;  
 
-        public ICollection<MemberSessions> MemberSessions { get; set; } = new List<MemberSessions>();  
+         
     }
 }
