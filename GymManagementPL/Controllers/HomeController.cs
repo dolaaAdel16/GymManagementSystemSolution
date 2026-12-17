@@ -22,7 +22,7 @@ namespace GymManagementPL.Controllers
 
         public RedirectResult Redirect()
         {
-            return Redirect("https://x.com/vespermilf/status/2133029351415296061");
+            return Redirect("https://x.com");
         }
 
         public ContentResult Content()
