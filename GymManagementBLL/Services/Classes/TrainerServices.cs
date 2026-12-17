@@ -159,7 +159,7 @@ namespace GymManagementBLL.Services.Classes
         private bool HasActiveSessions(int trainerId)
         {
             var activeSessions = _unitOfWork.GetRpository<Session>().GetAll(x => 
-            x.TrainerId == trainerId && x.StartTime > DateTime.Now).Any();
+            x.TrainerId == trainerId && x.StartDate > DateTime.Now).Any();
             return activeSessions;
         }
     }

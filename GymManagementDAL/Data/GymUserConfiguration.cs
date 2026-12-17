@@ -19,7 +19,7 @@ namespace GymManagementDAL.Data
                 .HasColumnType("varchar")
                 .HasMaxLength(50);
 
-            builder.Property(x => x.PhoneNumber)
+            builder.Property(x => x.Phone)
                 .HasColumnType("varchar")
                 .HasMaxLength(11);
 
@@ -30,7 +30,7 @@ namespace GymManagementDAL.Data
             });
 
             builder.HasIndex(x => x.Email).IsUnique();  
-            builder.HasIndex(x => x.PhoneNumber).IsUnique();
+            builder.HasIndex(x => x.Phone).IsUnique();
 
             builder.OwnsOne(x => x.Address, AddressBuilder =>
             {

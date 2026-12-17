@@ -23,8 +23,7 @@ namespace GymManagementDAL.Data.Context
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
 
-        public DbSet<Member> Members { get; set; }
-        public DbSet<MemberSessions> MembersSessions { get; set; }   
+        public DbSet<Member> Members { get; set; }   
         public DbSet<Trainer> Trainers { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Session> Sessions { get; set; }
